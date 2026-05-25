@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Accessibility with Vikas | DHS Trusted Tester & Digital Accessibility Expert</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#f8f7ff;--bg2:#f0eeff;--bg3:#e8e4ff;--card:#ffffff;
+      --border:#00000010;--border2:#0000001c;
+      --p1:#059669;--p2:#10b981;--p3:#6ee7b7;
+      --pglow:rgba(5,150,105,.35);--psoft:rgba(5,150,105,.08);--pmed:rgba(5,150,105,.15);
+      --yt:#ff0000;--ytsoft:rgba(255,0,0,.1);
+      --amber:#f59e0b;--green:#34d399;--red:#ef4444;
+      --text:#1a1040;--muted:#6b5f8a;
+      --mono:'JetBrains Mono',monospace;--sans:'Outfit',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+
+    /* noise */
+    body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.15;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");opacity:.5}
+
+    /* ── SKIP LINK ── */
+    .skip{position:absolute;top:-100px;left:1rem;background:var(--p1);color:#fff;
+      padding:.55rem 1.1rem;border-radius:0 0 6px 6px;font-family:var(--mono);font-size:.78rem;
+      font-weight:700;z-index:9999;transition:top .2s;text-decoration:none}
+    .skip:focus{top:0;outline:3px solid var(--p3);outline-offset:2px}
+
+    /* ── NAV ── */
+    nav{position:sticky;top:0;z-index:200;background:rgba(248,247,255,.95);
+      backdrop-filter:blur(18px);border-bottom:1px solid rgba(5,150,105,.15);
+      padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+    .nav-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+    .nav-avatar{width:32px;height:32px;border-radius:8px;
+      background:linear-gradient(135deg,var(--p1),var(--p2));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;font-size:.9rem;color:#fff;flex-shrink:0}
+    .nav-name{font-size:.85rem;font-weight:700;color:var(--text);line-height:1.2}
+    .nav-name span{display:block;font-size:.62rem;font-weight:400;color:var(--muted);font-family:var(--mono)}
+    .nav-links{display:flex;gap:.1rem;list-style:none}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:500;
+      padding:.38rem .72rem;border-radius:5px;transition:color .17s,background .17s}
+    .nav-links a:hover,.nav-links a:focus{color:var(--p2);background:var(--psoft);
+      outline:2px solid var(--p1);outline-offset:2px}
+    .nav-yt{display:inline-flex;align-items:center;gap:.4rem;
+      background:var(--yt);color:#fff;font-family:var(--mono);font-size:.75rem;font-weight:700;
+      padding:.4rem .95rem;border-radius:6px;text-decoration:none;white-space:nowrap;
+      transition:transform .14s,box-shadow .14s}
+    .nav-yt:hover,.nav-yt:focus{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,0,0,.4);
+      outline:3px solid var(--yt);outline-offset:3px}
+    @media(max-width:860px){.nav-links{display:none}}
+
+    /* ── HERO ── */
+    #home{min-height:100vh;display:flex;align-items:center;padding:6rem 2rem 4rem;
+      position:relative;overflow:hidden}
+    .orb1{position:absolute;width:750px;height:750px;border-radius:50%;
+      background:radial-gradient(circle,rgba(5,150,105,.12) 0%,transparent 65%);
+      top:-250px;right:-180px;pointer-events:none}
+    .orb2{position:absolute;width:450px;height:450px;border-radius:50%;
+      background:radial-gradient(circle,rgba(16,185,129,.08) 0%,transparent 65%);
+      bottom:-80px;left:-60px;pointer-events:none}
+    .grid-lines{position:absolute;inset:0;pointer-events:none;
+      background-image:radial-gradient(rgba(5,150,105,.18) 1px,transparent 1px);
+      background-size:38px 38px;
+      mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black 0%,transparent 100%)}
+    .hero-wrap{max-width:1140px;margin:0 auto;display:grid;
+      grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
+    @media(max-width:860px){.hero-wrap{grid-template-columns:1fr}}
+
+    .eyebrow-badge{display:inline-flex;align-items:center;gap:.45rem;
+      background:var(--psoft);border:1px solid rgba(5,150,105,.3);
+      color:var(--p2);font-family:var(--mono);font-size:.67rem;
+      padding:.28rem .85rem;border-radius:100px;text-transform:uppercase;
+      letter-spacing:.1em;margin-bottom:1.3rem}
+    .eyebrow-badge .dot{width:5px;height:5px;border-radius:50%;
+      background:var(--p1);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+
+    h1.ht{font-size:clamp(2.5rem,5.5vw,5rem);font-weight:900;
+      line-height:1.0;letter-spacing:-.03em;margin-bottom:1.3rem}
+    .ht .w1{display:block;color:var(--text)}
+    .ht .w2{display:block;
+      background:linear-gradient(135deg,var(--p1) 0%,var(--p2) 55%,#fbbf24 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .ht .w3{display:block;color:var(--text)}
+
+    .hero-desc{font-size:1rem;color:var(--muted);max-width:500px;line-height:1.78;margin-bottom:1.8rem}
+    .pills{display:flex;flex-wrap:wrap;gap:.42rem;margin-bottom:1.8rem}
+    .pill{font-family:var(--mono);font-size:.65rem;padding:.25rem .68rem;
+      border-radius:4px;border:1px solid var(--border2);color:var(--muted)}
+    .pill.p{border-color:rgba(5,150,105,.4);color:var(--p2);background:var(--psoft)}
+    .pill.r{border-color:rgba(255,0,0,.3);color:#ff8080;background:var(--ytsoft)}
+    .ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+
+    /* ── BUTTONS ── */
+    .btn-p{background:linear-gradient(135deg,var(--p1),var(--p2));
+      color:#fff;font-family:var(--mono);font-size:.8rem;font-weight:700;
+      padding:.72rem 1.5rem;border:none;border-radius:7px;cursor:pointer;
+      text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;
+      transition:transform .14s,box-shadow .14s}
+    .btn-p:hover,.btn-p:focus{transform:translateY(-2px);box-shadow:0 8px 26px var(--pglow);
+      outline:3px solid var(--p2);outline-offset:3px}
+    .btn-g{background:transparent;color:var(--text);font-family:var(--mono);font-size:.8rem;
+      padding:.72rem 1.5rem;border:1px solid var(--border2);border-radius:7px;
+      cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;
+      transition:border-color .2s,color .2s}
+    .btn-g:hover,.btn-g:focus{border-color:var(--p1);color:var(--p2);
+      outline:3px solid var(--p1);outline-offset:3px}
+    .btn-yt{background:var(--yt);color:#fff;font-family:var(--mono);font-size:.8rem;
+      font-weight:700;padding:.72rem 1.5rem;border:none;border-radius:7px;cursor:pointer;
+      text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;
+      transition:transform .14s,box-shadow .14s}
+    .btn-yt:hover,.btn-yt:focus{transform:translateY(-2px);box-shadow:0 8px 26px rgba(255,0,0,.35);
+      outline:3px solid var(--yt);outline-offset:3px}
+
+    /* ── CHANNEL CARD ── */
+    .ch-card{background:#ffffff;border:1px solid var(--border2);border-radius:18px;
+      overflow:hidden;box-shadow:0 20px 60px rgba(5,150,105,.12),0 0 0 1px rgba(5,150,105,.15)}
+    .ch-banner{height:105px;
+      background:linear-gradient(135deg,#001a0e 0%,#003d20 35%,#065f3a 65%,#059669 100%);
+      position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .ch-banner-label{font-family:var(--mono);font-size:.62rem;color:rgba(255,255,255,.25);
+      letter-spacing:.22em;text-transform:uppercase}
+    .ch-banner::before{content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse at 70% 50%,rgba(16,185,129,.2) 0%,transparent 60%)}
+    .ch-body{padding:1.2rem 1.4rem}
+    .ch-top{display:flex;align-items:flex-end;gap:.9rem;margin-top:-36px;margin-bottom:.9rem}
+    .ch-av{width:68px;height:68px;border-radius:50%;
+      background:linear-gradient(135deg,var(--p1),var(--p2));
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.6rem;font-weight:900;color:#fff;
+      border:4px solid #ffffff;flex-shrink:0}
+    .ch-name{font-size:.95rem;font-weight:800;color:var(--text)}
+    .ch-handle{font-size:.68rem;color:var(--muted);font-family:var(--mono);margin-top:.1rem}
+    .ch-desc{font-size:.8rem;color:var(--muted);line-height:1.62;margin-bottom:1rem;
+      display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .ch-stats{display:flex;gap:1.4rem;margin-bottom:1.1rem}
+    .cs{display:flex;flex-direction:column}
+    .cs-n{font-size:1.05rem;font-weight:800;color:var(--p2);font-family:var(--mono);line-height:1}
+    .cs-l{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.15rem}
+    .ch-sub{width:100%;background:var(--yt);color:#fff;font-family:var(--mono);
+      font-size:.8rem;font-weight:700;padding:.65rem;border:none;border-radius:7px;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.45rem;
+      text-decoration:none;transition:transform .14s,box-shadow .14s}
+    .ch-sub:hover,.ch-sub:focus{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,0,0,.35);
+      outline:3px solid var(--yt);outline-offset:3px}
+
+    /* ── SECTIONS ── */
+    section{padding:5rem 2rem;position:relative;z-index:1}
+    .wrap{max-width:1140px;margin:0 auto}
+    .ey{font-family:var(--mono);font-size:.65rem;color:var(--p2);
+      text-transform:uppercase;letter-spacing:.15em;margin-bottom:.55rem}
+    h2.st{font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:800;
+      letter-spacing:-.025em;line-height:1.1;margin-bottom:.8rem}
+    .sd{color:var(--muted);font-size:.95rem;max-width:560px;line-height:1.75;margin-bottom:2.8rem}
+
+    /* ── ABOUT ── */
+    #about{background:var(--bg2)}
+    .ag{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+    @media(max-width:768px){.ag{grid-template-columns:1fr;gap:2rem}}
+    .at p{color:var(--muted);font-size:.92rem;line-height:1.8;margin-bottom:.9rem}
+    .at strong{color:var(--text)}
+    .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+    .chip{font-family:var(--mono);font-size:.67rem;padding:.25rem .7rem;
+      border-radius:4px;border:1px solid var(--border2);color:var(--muted)}
+    .chip.p{border-color:rgba(5,150,105,.4);color:var(--p2);background:var(--psoft)}
+    .chip.g{border-color:rgba(16,185,129,.3);color:#34d399;background:rgba(16,185,129,.06)}
+    .chip.r{border-color:rgba(255,0,0,.28);color:#ff8080;background:var(--ytsoft)}
+    .tl{list-style:none;padding:0}
+    .tl li{display:flex;gap:.9rem;padding-bottom:1.4rem;position:relative}
+    .tl li:not(:last-child)::after{content:'';position:absolute;left:13px;top:28px;bottom:0;
+      width:1px;background:rgba(5,150,105,.2)}
+    .tl-dot{width:26px;height:26px;min-width:26px;border-radius:50%;border:2px solid var(--p1);
+      background:var(--bg);display:flex;align-items:center;justify-content:center;
+      font-family:var(--mono);font-size:.62rem;color:var(--p1);font-weight:700}
+    .tl-t h3{font-size:.88rem;font-weight:700;margin-bottom:.18rem}
+    .tl-t p{font-size:.78rem;color:var(--muted);line-height:1.5}
+
+    /* ── YOUTUBE SECTION ── */
+    #youtube{background:var(--bg)}
+    .yt-hero{background:linear-gradient(135deg,#e0f2ec,#c8eade,#e0f2ec);
+      border:1px solid rgba(5,150,105,.2);border-radius:18px;padding:2.5rem;
+      display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:center;
+      margin-bottom:2.5rem;position:relative;overflow:hidden}
+    @media(max-width:768px){.yt-hero{grid-template-columns:1fr}}
+    .yt-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:350px;height:350px;
+      background:radial-gradient(circle,rgba(5,150,105,.2) 0%,transparent 65%);pointer-events:none}
+    .yt-left{position:relative;z-index:1}
+    .yt-ico{font-size:3rem;margin-bottom:.9rem;display:block}
+    .yt-left h3{font-size:1.4rem;font-weight:800;margin-bottom:.5rem}
+    .yt-left p{font-size:.86rem;color:var(--muted);line-height:1.7;margin-bottom:1.4rem;max-width:400px}
+    .yt-meta{display:flex;gap:1.8rem;margin-top:1.4rem;flex-wrap:wrap}
+    .ym{display:flex;flex-direction:column}
+    .ym-n{font-size:1.35rem;font-weight:800;color:var(--p2);font-family:var(--mono);line-height:1}
+    .ym-l{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.15rem}
+    .yt-embed{position:relative;z-index:1}
+    .yt-frame{border-radius:12px;overflow:hidden;border:1px solid rgba(5,150,105,.3);
+      box-shadow:0 20px 50px rgba(0,0,0,.55)}
+    .yt-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:none}
+
+    /* video cards */
+    .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.1rem}
+    .vc{background:#ffffff;border:1px solid var(--border);border-radius:11px;
+      overflow:hidden;text-decoration:none;display:block;
+      transition:border-color .2s,transform .18s}
+    .vc:hover,.vc:focus{border-color:var(--p1);transform:translateY(-3px);
+      outline:3px solid var(--p1);outline-offset:2px}
+    .vt{aspect-ratio:16/9;width:100%;position:relative;overflow:hidden;display:flex;
+      align-items:center;justify-content:center}
+    .vt-bg{position:absolute;inset:0}
+    .vplay{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;
+      background:rgba(255,0,0,.9);display:flex;align-items:center;justify-content:center;
+      font-size:1.1rem;color:#fff;box-shadow:0 4px 18px rgba(255,0,0,.5);
+      transition:transform .15s}
+    .vc:hover .vplay{transform:scale(1.12)}
+    .vt-label{position:absolute;bottom:0;left:0;right:0;
+      background:linear-gradient(transparent,rgba(0,0,0,.82));
+      padding:.5rem .75rem .45rem;font-size:.68rem;font-weight:600;color:#fff;line-height:1.3}
+    .vm{padding:.85rem .95rem}
+    .vm h3{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:.25rem;line-height:1.4}
+    .vm p{font-size:.7rem;color:var(--muted)}
+    .vtag{font-family:var(--mono);font-size:.6rem;padding:.12rem .45rem;border-radius:3px;
+      background:var(--psoft);color:var(--p2);border:1px solid rgba(5,150,105,.22);
+      display:inline-block;margin-top:.35rem}
+
+    /* ── ANDI MODULES ── */
+    #andi{background:var(--bg2)}
+    .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:.9rem}
+    .mc{background:#ffffff;border:1px solid var(--border);border-radius:11px;
+      padding:1.3rem;position:relative;overflow:hidden;transition:border-color .2s,transform .18s}
+    .mc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,var(--p1),var(--p3));
+      transform:scaleX(0);transform-origin:left;transition:transform .25s}
+    .mc:hover{border-color:var(--p1);transform:translateY(-2px)}
+    .mc:hover::before{transform:scaleX(1)}
+    .mi{font-size:1.6rem;margin-bottom:.65rem;display:block}
+    .mc h3{font-size:.88rem;font-weight:700;margin-bottom:.38rem}
+    .mc p{font-size:.76rem;color:var(--muted);line-height:1.58;margin-bottom:.7rem}
+    .mb{font-family:var(--mono);font-size:.6rem;padding:.15rem .48rem;border-radius:3px;text-transform:uppercase;letter-spacing:.05em}
+    .mb-w{background:var(--pmed);color:var(--p2)} .mb-5{background:rgba(16,185,129,.1);color:#34d399} .mb-c{background:rgba(245,158,11,.1);color:var(--amber)}
+
+    /* ── DEMO ── */
+    #demo{background:var(--bg)}
+    .dc{background:#ffffff;border:1px solid var(--border);border-radius:11px;padding:1.65rem;margin-bottom:1.3rem}
+    .dh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin-bottom:1.15rem}
+    .dl{font-family:var(--mono);font-size:.67rem;color:var(--p2);text-transform:uppercase;
+      letter-spacing:.1em;display:flex;align-items:center;gap:.45rem}
+    .dl::before{content:'';width:6px;height:6px;background:var(--p1);border-radius:50%}
+    .at-tag{font-family:var(--mono);font-size:.63rem;background:rgba(245,158,11,.1);
+      border:1px solid rgba(245,158,11,.25);color:var(--amber);padding:.18rem .55rem;border-radius:3px}
+    /* headings */
+    .hd h1{font-size:1.5rem;font-weight:800;color:var(--text);margin-bottom:.3rem}
+    .hd h2{font-size:1.25rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+    .hd h3{font-size:1.02rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+    .hd h4{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:.3rem}
+    .hd h5{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:.3rem}
+    .hd h6{font-size:.73rem;font-weight:500;color:var(--muted)}
+    .hl{font-family:var(--mono);font-size:.58rem;color:var(--p1);opacity:.6;margin-right:.38rem}
+    /* table */
+    .tbl{width:100%;border-collapse:collapse;font-size:.8rem}
+    .tbl caption{font-family:var(--mono);font-size:.72rem;color:var(--amber);margin-bottom:.65rem;text-align:left;letter-spacing:.04em}
+    .tbl th{background:var(--bg3);color:var(--p2);font-family:var(--mono);font-size:.67rem;
+      text-transform:uppercase;letter-spacing:.07em;padding:.65rem .85rem;text-align:left;border-bottom:2px solid var(--p1)}
+    .tbl td{padding:.55rem .85rem;border-bottom:1px solid rgba(5,150,105,.15);color:var(--text)}
+    .tbl tr:hover td{background:rgba(5,150,105,.04)}
+    .sb{font-family:var(--mono);font-size:.58rem;background:var(--pmed);color:var(--p2);padding:.1rem .35rem;border-radius:2px;margin-left:.28rem}
+    /* lists */
+    .l2{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    @media(max-width:560px){.l2{grid-template-columns:1fr}}
+    .lbl{font-family:var(--mono);font-size:.65rem;color:var(--muted);margin-bottom:.45rem;text-transform:uppercase;letter-spacing:.07em}
+    ul.dul{list-style:none;padding:0} ul.dul li{padding:.3rem 0;padding-left:1rem;color:var(--text);font-size:.86rem;position:relative} ul.dul li::before{content:'▸';position:absolute;left:0;color:var(--p1)}
+    ol.dol{padding-left:1.3rem} ol.dol li{padding:.28rem 0;color:var(--text);font-size:.86rem}
+    /* images */
+    .i3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+    @media(max-width:560px){.i3{grid-template-columns:1fr}}
+    .iph{aspect-ratio:4/3;width:100%;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+    .iph.inf{background:linear-gradient(135deg,#031408,#075c28);border:2px solid var(--p1)}
+    .iph.dec{background:linear-gradient(135deg,#0f0f20,#181828);border:2px dashed var(--border2)}
+    .iph.fun{background:linear-gradient(135deg,#100018,#200035);border:2px solid var(--p2)}
+    .icap{font-size:.7rem;color:var(--muted);font-family:var(--mono);margin-top:.38rem}
+    .ialt{font-size:.65rem;background:#fffbeb;border:1px solid rgba(245,158,11,.3);color:#92400e;padding:.22rem .5rem;border-radius:3px;margin-top:.28rem;font-family:var(--mono)}
+    /* color */
+    .c4{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.9rem}
+    .sw{border-radius:7px;overflow:hidden;border:1px solid var(--border)}
+    .sw-c{height:68px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.85rem;font-weight:700}
+    .sw-i{background:#f0eeff;padding:.5rem .7rem}
+    .sw-i p{font-size:.65rem;font-family:var(--mono);color:var(--muted);margin-bottom:.08rem}
+    .sr{font-size:.78rem;font-family:var(--mono);font-weight:700}
+    .pass{color:var(--green)}.fail{color:var(--red)}
+    /* forms */
+    .f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    @media(max-width:560px){.f2{grid-template-columns:1fr}}
+    .fg{display:flex;flex-direction:column;gap:.28rem}
+    .fg label{font-size:.78rem;font-weight:700;color:var(--text);font-family:var(--mono);letter-spacing:.02em}
+    .req{color:var(--red);margin-left:2px}
+    .fg input,.fg select,.fg textarea{background:#ffffff;border:1px solid var(--border2);
+      color:var(--text);font-size:.86rem;padding:.55rem .82rem;border-radius:6px;font-family:var(--sans);transition:border-color .2s}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{outline:3px solid var(--p1);outline-offset:2px;border-color:var(--p1)}
+    .fg textarea{min-height:72px;resize:vertical}
+    .hint{font-size:.67rem;color:var(--muted);font-family:var(--mono)}
+    .err{font-size:.67rem;color:var(--red);font-family:var(--mono);display:none;align-items:center;gap:.22rem}
+    .fset{border:1px solid var(--border);border-radius:6px;padding:.85rem 1.1rem;grid-column:1/-1}
+    .fset legend{font-family:var(--mono);font-size:.72rem;color:var(--p2);padding:0 .32rem;letter-spacing:.04em}
+    .rrow{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.4rem}
+    .rl,.ckl{display:flex;align-items:center;gap:.42rem;font-size:.84rem;cursor:pointer;color:var(--text)}
+    .rl input,.ckl input{accent-color:var(--p1);width:14px;height:14px}
+    /* links */
+    .lrow{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+    .lg{color:var(--p2);text-decoration:underline;font-size:.88rem;border-radius:3px}
+    .lg:focus{outline:3px solid var(--p1);outline-offset:3px}
+    .lnw{color:#6ee7b7;text-decoration:underline;font-size:.88rem}
+    .lnw:focus{outline:3px solid #6ee7b7;outline-offset:3px}
+    .lb{color:var(--muted);text-decoration:underline;font-size:.88rem}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* focus */
+    .frow{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+    .fi{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-size:.8rem;
+      padding:.45rem .9rem;border-radius:6px;cursor:pointer;font-family:var(--mono)}
+    .fi:focus{outline:4px solid var(--p1);outline-offset:3px}
+    .fi-bad:focus{outline:none}
+    /* accordion */
+    .acc{display:flex;flex-direction:column;gap:.4rem}
+    .aci{border:1px solid var(--border);border-radius:8px;overflow:hidden}
+    .acb{width:100%;background:var(--bg3);border:none;color:var(--text);font-family:var(--sans);
+      font-size:.86rem;font-weight:700;padding:.82rem 1.1rem;display:flex;justify-content:space-between;
+      align-items:center;cursor:pointer;text-align:left;transition:background .14s}
+    .acb:hover{background:#e8e4ff}
+    .acb:focus{outline:3px solid var(--p1);outline-offset:-3px}
+    .aci-icon{color:var(--p1);transition:transform .2s}
+    .acb[aria-expanded="true"] .aci-icon{transform:rotate(180deg)}
+    .acp{background:#ffffff;max-height:0;overflow:hidden;transition:max-height .25s,padding .25s}
+    .acp.open{max-height:220px;padding:.88rem 1.1rem}
+    .acp p{font-size:.82rem;color:var(--muted);line-height:1.7}
+    /* live */
+    #lout{background:var(--bg3);border:1px solid var(--border);border-radius:6px;
+      padding:.65rem .95rem;font-family:var(--mono);font-size:.76rem;color:var(--amber);
+      min-height:38px;margin-top:.7rem}
+    /* tooltip */
+    .tw{position:relative;display:inline-block}
+    .tbtn{background:var(--bg3);border:1px solid var(--p1);color:var(--p2);
+      font-family:var(--mono);font-size:.72rem;padding:.35rem .72rem;border-radius:4px;cursor:pointer}
+    .tbtn:focus{outline:3px solid var(--p1);outline-offset:2px}
+    .ttip{display:none;position:absolute;bottom:115%;left:50%;transform:translateX(-50%);
+      background:var(--text);color:var(--bg);font-size:.68rem;font-family:var(--mono);
+      padding:.42rem .72rem;border-radius:4px;white-space:nowrap;z-index:10}
+    .tw:hover .ttip,.tbtn:focus+.ttip{display:block}
+
+    /* ── TUTORIALS ── */
+    #tutorials{background:var(--bg2)}
+    .tlist{display:flex;flex-direction:column;gap:.78rem}
+    .ti{background:#ffffff;border:1px solid var(--border);border-radius:11px;
+      padding:1rem 1.3rem;display:flex;align-items:center;gap:1rem;
+      text-decoration:none;transition:border-color .2s,transform .14s}
+    .ti:hover,.ti:focus{border-color:var(--p1);transform:translateX(4px);
+      outline:3px solid var(--p1);outline-offset:2px}
+    .tn{font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--p1);
+      min-width:2rem;opacity:.32}
+    .tb{flex:1}
+    .tb h3{font-size:.87rem;font-weight:700;color:var(--text);margin-bottom:.15rem}
+    .tb p{font-size:.73rem;color:var(--muted)}
+    .ttags{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.32rem}
+    .ttag{font-family:var(--mono);font-size:.58rem;padding:.1rem .4rem;border-radius:3px;
+      background:var(--psoft);color:var(--p2);border:1px solid rgba(5,150,105,.2)}
+    .tarr{color:var(--muted);font-size:.9rem}
+
+    /* ── FOOTER ── */
+    footer{background:#f0eeff;border-top:1px solid var(--border);padding:2rem;z-index:1;position:relative}
+    .fi-wrap{max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;gap:1.5rem;
+      justify-content:space-between;align-items:center}
+    .fb-name{font-size:.95rem;font-weight:800;color:var(--text)}
+    .fb-sub{font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:.25rem}
+    .flinks{display:flex;gap:1rem;flex-wrap:wrap}
+    .flinks a{font-size:.75rem;color:var(--muted);text-decoration:none}
+    .flinks a:hover,.flinks a:focus{color:var(--p2);outline:2px solid var(--p1);outline-offset:2px;border-radius:2px}
+    .fcopy{font-family:var(--mono);font-size:.62rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ── NAV ── -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="#home" class="nav-logo" aria-label="Accessibility with Vikas — home">
+    <div class="nav-avatar" aria-hidden="true">AV</div>
+    <div class="nav-name">Accessibility with Vikas
+      <span>@Digital-accessibility-Channel · DHS Trusted Tester</span>
+    </div>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#about">About</a></li>
+    <li><a href="#youtube">YouTube</a></li>
+    <li><a href="#andi">ANDI Modules</a></li>
+    <li><a href="#demo">Demo Elements</a></li>
+    <li><a href="#tutorials">Tutorials</a></li>
+  </ul>
+  <a href="https://www.youtube.com/@Digital-accessibility-Channel?sub_confirmation=1"
+     class="nav-yt" target="_blank" rel="noopener noreferrer"
+     aria-label="Subscribe on YouTube, opens new window">
+    ▶ Subscribe<span class="sr-only"> on YouTube (opens new window)</span>
+  </a>
+</nav>
+
+<main id="main">
+
+<!-- ── HERO ── -->
+<section id="home" aria-labelledby="h-title">
+  <div class="orb1" aria-hidden="true"></div>
+  <div class="orb2" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="hero-wrap">
+
+    <!-- LEFT -->
+    <div>
+      <div class="eyebrow-badge">
+        <span class="dot" aria-hidden="true"></span>
+        DHS Trusted Tester · 8 Years Federal Experience
+      </div>
+      <h1 class="ht" id="h-title">
+        <span class="w1">Digital</span>
+        <span class="w2">Accessibility</span>
+        <span class="w3">with Vikas</span>
+      </h1>
+      <p class="hero-desc">
+        Breaking down accessibility in a simple, practical way — step-by-step guidance for ANDI, Section 508, WCAG, PDF/UA, and real tools you can use right away.
+      </p>
+      <div class="pills" role="list" aria-label="Topics covered">
+        <span class="pill p" role="listitem">ANDI Tool</span>
+        <span class="pill p" role="listitem">Section 508</span>
+        <span class="pill p" role="listitem">WCAG 2.1/2.2</span>
+        <span class="pill" role="listitem">PDF/UA</span>
+        <span class="pill" role="listitem">Adobe Acrobat</span>
+        <span class="pill" role="listitem">Word · PowerPoint</span>
+        <span class="pill r" role="listitem">Free YouTube Tutorials</span>
+      </div>
+      <div class="ctas">
+        <a href="#youtube" class="btn-yt">▶ Watch on YouTube</a>
+        <a href="#andi" class="btn-g">Explore ANDI →</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Channel Card -->
+    <div aria-label="YouTube channel preview">
+      <div class="ch-card">
+        <div class="ch-banner" aria-hidden="true">
+          <span class="ch-banner-label">Accessibility with Vikas</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-top">
+            <div class="ch-av" aria-label="Channel avatar">A</div>
+            <div>
+              <div class="ch-name">Accessibility with Vikas</div>
+              <div class="ch-handle">@Digital-accessibility-Channel</div>
+            </div>
+          </div>
+          <p class="ch-desc">
+            Step-by-step guidance for making content accessible — Word, PowerPoint, PDFs, and websites. ADA, Section 508, WCAG, PDF/UA covered in plain language.
+          </p>
+          <div class="ch-stats" role="list" aria-label="Channel highlights">
+            <div class="cs" role="listitem"><span class="cs-n">8+</span><span class="cs-l">Yrs Exp</span></div>
+            <div class="cs" role="listitem"><span class="cs-n">DHS</span><span class="cs-l">Trusted Tester</span></div>
+            <div class="cs" role="listitem"><span class="cs-n">FREE</span><span class="cs-l">All Videos</span></div>
+          </div>
+          <a href="https://www.youtube.com/@Digital-accessibility-Channel?sub_confirmation=1"
+             class="ch-sub" target="_blank" rel="noopener noreferrer"
+             aria-label="Subscribe to Accessibility with Vikas on YouTube, opens new window">
+            ▶ Subscribe on YouTube
+            <span class="sr-only">(opens new window)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <p class="ey">Who is Vikas</p>
+    <h2 class="st" id="about-h">Federal Accessibility Expert &amp; Educator</h2>
+    <div class="ag">
+      <div class="at">
+        <p>With over <strong>8 years of hands-on experience</strong> in federal and local government accessibility, Vikas has tested, audited, and remediated hundreds of digital products to ensure compliance with <strong>Section 508</strong>, <strong>WCAG 2.1/2.2</strong>, <strong>PDF/UA</strong>, and ADA standards.</p>
+        <p>As a <strong>DHS Trusted Tester</strong>, Vikas brings the official federal testing methodology to YouTube — breaking down complex accessibility topics into clear, actionable tutorials anyone can follow.</p>
+        <p>Whether you're making a Word document, PDF, PowerPoint, or testing a website with ANDI, this channel gives you the real skills to make your content accessible for everyone.</p>
+        <div class="chips" role="list" aria-label="Certifications and specialties">
+          <span class="chip p" role="listitem">DHS Trusted Tester</span>
+          <span class="chip p" role="listitem">Section 508</span>
+          <span class="chip p" role="listitem">WCAG 2.1 / 2.2</span>
+          <span class="chip g" role="listitem">PDF / UA</span>
+          <span class="chip g" role="listitem">Adobe Acrobat</span>
+          <span class="chip r" role="listitem">ANDI Tool</span>
+          <span class="chip" role="listitem">NVDA / JAWS</span>
+          <span class="chip" role="listitem">Color Contrast</span>
+          <span class="chip" role="listitem">Tagged PDFs</span>
+          <span class="chip" role="listitem">OCR Accessibility</span>
+        </div>
+      </div>
+      <div>
+        <p class="ey" style="margin-bottom:.9rem">Career Timeline</p>
+        <ul class="tl" role="list" aria-label="Career timeline">
+          <li role="listitem">
+            <div class="tl-dot" aria-hidden="true">1</div>
+            <div class="tl-t"><h3>Federal Government Accessibility</h3><p>Testing and remediating digital assets for federal agencies under Section 508.</p></div>
+          </li>
+          <li role="listitem">
+            <div class="tl-dot" aria-hidden="true">2</div>
+            <div class="tl-t"><h3>DHS Trusted Tester Certification</h3><p>Achieved official federal accessibility test process certification.</p></div>
+          </li>
+          <li role="listitem">
+            <div class="tl-dot" aria-hidden="true">3</div>
+            <div class="tl-t"><h3>Local Government &amp; Document Accessibility</h3><p>Expanded to local gov platforms, PDF/UA, Word, and PowerPoint remediation.</p></div>
+          </li>
+          <li role="listitem">
+            <div class="tl-dot" aria-hidden="true">4</div>
+            <div class="tl-t"><h3>YouTube Education Channel</h3><p>"Accessibility with Vikas" — teaching the world one module at a time.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── YOUTUBE ── -->
+<section id="youtube" aria-labelledby="yt-h">
+  <div class="wrap">
+    <p class="ey">YouTube Channel</p>
+    <h2 class="st" id="yt-h">Watch · Learn · Subscribe</h2>
+    <p class="sd">All tutorials are practical and jargon-free. Real tools, real scenarios, real skills from a DHS Trusted Tester with 8 years of federal experience.</p>
+
+    <div class="yt-hero" role="region" aria-label="YouTube channel promotion and embed">
+      <div class="yt-left">
+        <span class="yt-ico" aria-hidden="true">▶</span>
+        <h3>Accessibility with Vikas</h3>
+        <p>If you've ever created a document, course, or PDF and wondered "Is this accessible for everyone?" — you're in the right place. Subscribe for weekly tutorials on ANDI, Section 508, WCAG, and PDF accessibility.</p>
+        <a href="https://www.youtube.com/@Digital-accessibility-Channel?sub_confirmation=1"
+           class="btn-yt" target="_blank" rel="noopener noreferrer"
+           aria-label="Subscribe to Accessibility with Vikas on YouTube, opens new window">
+          ▶ Subscribe Now
+          <span class="sr-only">(opens new window)</span>
+        </a>
+        <div class="yt-meta" role="list" aria-label="Channel statistics">
+          <div class="ym" role="listitem"><span class="ym-n">8+</span><span class="ym-l">Years Exp</span></div>
+          <div class="ym" role="listitem"><span class="ym-n">DHS</span><span class="ym-l">Trusted Tester</span></div>
+          <div class="ym" role="listitem"><span class="ym-n">FREE</span><span class="ym-l">All Videos</span></div>
+        </div>
+      </div>
+      <div class="yt-embed">
+        <div class="yt-frame">
+          <iframe
+            title="Accessibility with Vikas — Latest YouTube Videos"
+            src="https://www.youtube.com/embed?listType=user_uploads&list=UC94_dOPZCGyYhu9n0j9yHbQ&autoplay=0"
+            allowfullscreen
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            loading="lazy"
+            aria-label="Embedded YouTube channel playlist — Accessibility with Vikas">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video topic cards -->
+    <h3 style="font-size:1rem;font-weight:700;margin-bottom:1.1rem;color:var(--text)" id="vid-grid-label">Featured Tutorial Topics</h3>
+    <div class="vgrid" role="list" aria-labelledby="vid-grid-label">
+
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="vc" role="listitem"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Getting Started with ANDI Tool tutorial — opens YouTube in new window">
+        <div class="vt" aria-hidden="true">
+          <div class="vt-bg" style="background:linear-gradient(135deg,#021a0a,#043d1a)"></div>
+          <div class="vplay">▶</div>
+          <div class="vt-label">ANDI Tool — Getting Started</div>
+        </div>
+        <div class="vm"><h3>Getting Started with ANDI</h3><p>Install, activate, and run your first accessibility scan</p><span class="vtag">ANDI · Beginner</span></div>
+      </a>
+
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="vc" role="listitem"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Fix PDF Accessibility in Adobe Acrobat tutorial — opens YouTube in new window">
+        <div class="vt" aria-hidden="true">
+          <div class="vt-bg" style="background:linear-gradient(135deg,#031408,#075c28)"></div>
+          <div class="vplay">▶</div>
+          <div class="vt-label">PDF Accessibility — Acrobat Pro</div>
+        </div>
+        <div class="vm"><h3>Fix PDF Accessibility in Acrobat</h3><p>Tagged PDFs, reading order, alt text, and passing the checker</p><span class="vtag">PDF/UA · Acrobat</span></div>
+      </a>
+
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="vc" role="listitem"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="WCAG 2.1 Explained Simply tutorial — opens YouTube in new window">
+        <div class="vt" aria-hidden="true">
+          <div class="vt-bg" style="background:linear-gradient(135deg,#021008,#044020)"></div>
+          <div class="vplay">▶</div>
+          <div class="vt-label">WCAG 2.1 — Plain Language</div>
+        </div>
+        <div class="vm"><h3>WCAG 2.1 Explained Simply</h3><p>A, AA, AAA levels decoded — no jargon, just clarity</p><span class="vtag">WCAG · 508</span></div>
+      </a>
+
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="vc" role="listitem"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Word Document Accessibility tutorial — opens YouTube in new window">
+        <div class="vt" aria-hidden="true">
+          <div class="vt-bg" style="background:linear-gradient(135deg,#031408,#075c28)"></div>
+          <div class="vplay">▶</div>
+          <div class="vt-label">Word Document Accessibility</div>
+        </div>
+        <div class="vm"><h3>Making Word Documents Accessible</h3><p>Headings, alt text, reading order, and the accessibility checker</p><span class="vtag">Word · Documents</span></div>
+      </a>
+
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="vc" role="listitem"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Color Contrast Testing tutorial — opens YouTube in new window">
+        <div class="vt" aria-hidden="true">
+          <div class="vt-bg" style="background:linear-gradient(135deg,#001a08,#003818)"></div>
+          <div class="vplay">▶</div>
+          <div class="vt-label">Color Contrast Testing</div>
+        </div>
+        <div class="vm"><h3>Color Contrast Testing with ANDI</h3><p>Find and fix contrast failures — WCAG 1.4.3 walkthrough</p><span class="vtag">Color · WCAG 1.4.3</span></div>
+      </a>
+
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="vc" role="listitem"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Full DHS Trusted Tester Walkthrough — opens YouTube in new window">
+        <div class="vt" aria-hidden="true">
+          <div class="vt-bg" style="background:linear-gradient(135deg,#001408,#003018)"></div>
+          <div class="vplay">▶</div>
+          <div class="vt-label">DHS Trusted Tester Walkthrough</div>
+        </div>
+        <div class="vm"><h3>Full DHS Trusted Tester Walkthrough</h3><p>Complete federal accessibility test using the official methodology</p><span class="vtag">Trusted Tester · Advanced</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ANDI MODULES ── -->
+<section id="andi" aria-labelledby="andi-h">
+  <div class="wrap">
+    <p class="ey">ANDI Testing Modules</p>
+    <h2 class="st" id="andi-h">Every Module Covered on This Page</h2>
+    <p class="sd">This page is purpose-built so you can activate ANDI and demonstrate each module live during your tutorial recordings.</p>
+    <div class="mgrid" role="list" aria-label="ANDI accessibility testing modules">
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">🔠</span><h3>Focusable Elements</h3><p>Tests interactive elements for focus order, keyboard accessibility, and visible focus indicators.</p><span class="mb mb-5">508 § 302.1</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">📰</span><h3>Headings</h3><p>Analyzes H1–H6 hierarchy, skipped levels, missing headings, and proper nesting for screen readers.</p><span class="mb mb-w">WCAG 1.3.1</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">📊</span><h3>Tables</h3><p>Evaluates captions, TH header cells, scope attributes, and summaries for data tables.</p><span class="mb mb-w">WCAG 1.3.1</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">📋</span><h3>Lists</h3><p>Verifies semantic &lt;ul&gt;, &lt;ol&gt;, &lt;li&gt; — not visual simulations of list structure.</p><span class="mb mb-5">508 § 501</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">🖼️</span><h3>Images</h3><p>Checks informative, decorative, and functional images for appropriate alt text.</p><span class="mb mb-c">WCAG 1.1.1</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">🎨</span><h3>Color Contrast</h3><p>Analyzes foreground/background ratios against WCAG AA (4.5:1) and AAA standards.</p><span class="mb mb-c">WCAG 1.4.3</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">📝</span><h3>Forms / Input Fields</h3><p>Tests labels, required indicators, error messages, fieldsets, and name/description pairing.</p><span class="mb mb-w">WCAG 3.3.2</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">🔗</span><h3>Links / Buttons</h3><p>Evaluates accessible names, new-window announcements, and ambiguous link text like "Click Here."</p><span class="mb mb-w">WCAG 2.4.4</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">🏗️</span><h3>Landmarks / Structure</h3><p>Verifies ARIA landmarks — main, nav, header, footer — are present and labeled.</p><span class="mb mb-w">WCAG 1.3.6</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">📢</span><h3>ARIA</h3><p>Inspects roles, states, aria-label, aria-describedby, aria-expanded, and live regions.</p><span class="mb mb-w">WCAG 4.1.2</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">⌨️</span><h3>Keyboard / Focus Order</h3><p>Confirms all elements reachable by keyboard, Tab order is logical, no keyboard traps exist.</p><span class="mb mb-c">WCAG 2.1.1</span></article>
+      <article class="mc" role="listitem"><span class="mi" aria-hidden="true">🎬</span><h3>iFrames</h3><p>Checks embedded iFrames for title attributes and accessible names for screen readers.</p><span class="mb mb-5">WCAG 4.1.2</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMO ELEMENTS ── -->
+<section id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <p class="ey">Live Demo Elements</p>
+    <h2 class="st" id="demo-h">Testable Accessibility Elements</h2>
+    <p class="sd">Activate ANDI on each block below during recordings. Every element is semantically coded to produce rich ANDI output for your tutorials.</p>
+
+    <!-- HEADINGS -->
+    <div class="dc">
+      <div class="dh"><span class="dl">Headings Module</span><span class="at-tag">ANDI → Headings</span></div>
+      <div class="hd">
+        <h1><span class="hl" aria-hidden="true">H1</span>Page Title: ANDI Accessibility Training</h1>
+        <h2><span class="hl" aria-hidden="true">H2</span>Section: Introduction to the ANDI Tool</h2>
+        <h3><span class="hl" aria-hidden="true">H3</span>Subsection: Installing the ANDI Bookmarklet</h3>
+        <h4><span class="hl" aria-hidden="true">H4</span>Topic: Running Your First Accessibility Scan</h4>
+        <h5><span class="hl" aria-hidden="true">H5</span>Note: Reading the ANDI Output Panel</h5>
+        <h6><span class="hl" aria-hidden="true">H6</span>Tip: Common Heading Errors to Watch For</h6>
+      </div>
+    </div>
+
+    <!-- TABLES -->
+    <div class="dc">
+      <div class="dh"><span class="dl">Tables Module</span><span class="at-tag">ANDI → Tables</span></div>
+      <div style="overflow-x:auto">
+        <table class="tbl" aria-describedby="tdesc">
+          <caption>WCAG 2.1 Success Criteria — Federal Compliance Quick Reference</caption>
+          <thead>
+            <tr>
+              <th scope="col">Criterion<span class="sb">scope=col</span></th>
+              <th scope="col">Level</th>
+              <th scope="col">Description</th>
+              <th scope="col">ANDI Module</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1.1.1</td><td>A</td><td>Non-text Content — alt text required</td><td>Images</td></tr>
+            <tr><td>1.3.1</td><td>A</td><td>Info &amp; Relationships — semantic structure</td><td>Headings / Tables</td></tr>
+            <tr><td>1.4.3</td><td>AA</td><td>Contrast Minimum — 4.5:1 for normal text</td><td>Color Contrast</td></tr>
+            <tr><td>2.1.1</td><td>A</td><td>Keyboard — all functionality via keyboard</td><td>Focusable Elements</td></tr>
+            <tr><td>4.1.2</td><td>A</td><td>Name, Role, Value — ARIA states &amp; props</td><td>ARIA</td></tr>
+          </tbody>
+        </table>
+        <p id="tdesc" class="sr-only">Table of five WCAG 2.1 success criteria with level, description, and ANDI module name.</p>
+      </div>
+    </div>
+
+    <!-- LISTS -->
+    <div class="dc">
+      <div class="dh"><span class="dl">Lists Module</span><span class="at-tag">ANDI → Lists</span></div>
+      <div class="l2">
+        <div><p class="lbl">Unordered &lt;ul&gt;</p>
+          <ul class="dul" aria-label="ANDI tool features">
+            <li>Free bookmarklet from SSA.gov</li>
+            <li>Works in all major browsers</li>
+            <li>No installation required</li>
+            <li>Highlights issues inline on page</li>
+            <li>Used in DHS Trusted Tester process</li>
+          </ul>
+        </div>
+        <div><p class="lbl">Ordered &lt;ol&gt;</p>
+          <ol class="dol" aria-label="Steps to run ANDI">
+            <li>Open the target web page</li>
+            <li>Activate the ANDI bookmarklet</li>
+            <li>Select a module from the toolbar</li>
+            <li>Interact with highlighted elements</li>
+            <li>Review the ANDI output panel</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGES -->
+    <div class="dc">
+      <div class="dh"><span class="dl">Images Module</span><span class="at-tag">ANDI → Images</span></div>
+
+      <!-- ROW 1: Pass cases -->
+      <div class="i3" style="margin-bottom:1.5rem">
+
+        <!-- 1. INFORMATIVE — good alt -->
+        <div>
+          <div style="position:relative;border-radius:8px;overflow:hidden;border:2px solid var(--p1)">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80"
+              alt="Bar chart on a laptop screen showing quarterly sales data with an upward trend"
+              style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"
+            />
+            <span style="position:absolute;top:6px;left:6px;background:var(--p1);color:#000;font-family:var(--mono);font-size:.58rem;font-weight:700;padding:.18rem .5rem;border-radius:3px;text-transform:uppercase">Informative ✓</span>
+          </div>
+        </div>
+
+        <!-- 2. DECORATIVE — alt="" -->
+        <div>
+          <div style="position:relative;border-radius:8px;overflow:hidden;border:2px dashed var(--border2)">
+            <img
+              src="https://images.unsplash.com/photo-1557683316-973673baf926?w=600&q=80"
+              alt=""
+              role="presentation"
+              style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;opacity:.7"
+            />
+            <span style="position:absolute;top:6px;left:6px;background:var(--muted);color:#000;font-family:var(--mono);font-size:.58rem;font-weight:700;padding:.18rem .5rem;border-radius:3px;text-transform:uppercase">Decorative ✓</span>
+          </div>
+        </div>
+
+        <!-- 3. FUNCTIONAL / LINKED — alt = destination -->
+        <div>
+          <div style="position:relative;border-radius:8px;overflow:hidden;border:2px solid var(--p2)">
+            <a href="https://www.youtube.com/@Digital-accessibility-Channel" target="_blank" rel="noopener noreferrer" aria-label="Go to Accessibility with Vikas YouTube channel">
+              <img
+                src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80"
+                alt="Go to Accessibility with Vikas YouTube channel"
+                style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"
+              />
+            </a>
+            <span style="position:absolute;top:6px;left:6px;background:var(--p2);color:#000;font-family:var(--mono);font-size:.58rem;font-weight:700;padding:.18rem .5rem;border-radius:3px;text-transform:uppercase">Functional ✓</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROW 2: Fail cases -->
+      <div class="i3" style="margin-bottom:1.5rem">
+
+        <!-- 4. MISSING ALT — no alt attribute at all — FAIL -->
+        <div>
+          <div style="position:relative;border-radius:8px;overflow:hidden;border:2px solid var(--red)">
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80"
+              style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"
+            />
+            <span style="position:absolute;top:6px;left:6px;background:var(--red);color:#fff;font-family:var(--mono);font-size:.58rem;font-weight:700;padding:.18rem .5rem;border-radius:3px;text-transform:uppercase">Missing Alt ✗</span>
+            <span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.75);color:var(--red);font-family:var(--mono);font-size:.6rem;padding:.2rem .5rem;border-radius:3px">ANDI FAIL</span>
+          </div>
+        </div>
+
+        <!-- 5. MEANINGLESS ALT — bad alt text — FAIL -->
+        <div>
+          <div style="position:relative;border-radius:8px;overflow:hidden;border:2px solid #f97316">
+            <img
+              src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&q=80"
+              alt="image"
+              style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"
+            />
+            <span style="position:absolute;top:6px;left:6px;background:#f97316;color:#000;font-family:var(--mono);font-size:.58rem;font-weight:700;padding:.18rem .5rem;border-radius:3px;text-transform:uppercase">Bad Alt ✗</span>
+            <span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.75);color:#f97316;font-family:var(--mono);font-size:.6rem;padding:.2rem .5rem;border-radius:3px">ANDI FAIL</span>
+          </div>
+        </div>
+
+        <!-- 6. LINKED IMAGE — missing alt — FAIL -->
+        <div>
+          <div style="position:relative;border-radius:8px;overflow:hidden;border:2px solid var(--red)">
+            <a href="#" tabindex="-1">
+              <img
+                src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&q=80"
+                alt=""
+                style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"
+              />
+            </a>
+            <span style="position:absolute;top:6px;left:6px;background:var(--red);color:#fff;font-family:var(--mono);font-size:.58rem;font-weight:700;padding:.18rem .5rem;border-radius:3px;text-transform:uppercase">Linked No Alt ✗</span>
+            <span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.75);color:var(--red);font-family:var(--mono);font-size:.6rem;padding:.2rem .5rem;border-radius:3px">ANDI FAIL</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROW 3: Icon / Inline / CSS background -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem">
+
+        <!-- 7. Icon font / SVG — decorative, aria-hidden -->
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.1rem">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.6rem">
+            <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" fill="#059669" opacity=".2"/>
+              <path d="M9 12l2 2 4-4" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span style="font-size:.88rem;font-weight:700;color:var(--text)">Task Complete</span>
+          </div>
+        </div>
+
+        <!-- 8. Icon — functional, with aria-label -->
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.1rem">
+          <div style="margin-bottom:.6rem">
+            <button style="background:var(--psoft);border:1px solid rgba(5,150,105,.3);border-radius:6px;padding:.5rem .9rem;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;color:var(--text);font-family:var(--sans);font-size:.85rem" aria-label="Search the accessibility resources library">
+              <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="8" stroke="#10b981" stroke-width="2"/>
+                <path d="m21 21-4.35-4.35" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Search
+            </button>
+          </div>
+        </div>
+
+        <!-- 9. Inline SVG — informative, with title + aria-labelledby -->
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.1rem">
+          <div style="margin-bottom:.6rem">
+            <svg role="img" aria-labelledby="svg-title" width="80" height="60" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg">
+              <title id="svg-title">Bar chart showing 3 bars of increasing height representing accessibility improvement over 3 years</title>
+              <rect x="5"  y="35" width="18" height="20" fill="#059669" rx="2"/>
+              <rect x="31" y="22" width="18" height="33" fill="#10b981" rx="2"/>
+              <rect x="57" y="8"  width="18" height="47" fill="#6ee7b7" rx="2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 10. CSS background image — decorative, no alt needed -->
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.1rem">
+          <div style="height:60px;border-radius:6px;margin-bottom:.6rem;
+            background-image:url('https://images.unsplash.com/photo-1557683316-973673baf926?w=400&q=60');
+            background-size:cover;background-position:center;
+            display:flex;align-items:center;justify-content:center">
+            <span style="background:rgba(0,0,0,.6);color:#fff;font-family:var(--mono);font-size:.72rem;padding:.25rem .6rem;border-radius:4px">CSS Background</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COLOR CONTRAST -->
+    <div class="dc">
+      <div class="dh"><span class="dl">Color Contrast Module</span><span class="at-tag">ANDI → Color Contrast Analyzer</span></div>
+      <div class="c4" role="list" aria-label="Color contrast ratio examples">
+        <div class="sw" role="listitem"><div class="sw-c" style="background:#07070f;color:#10b981">Aa Sample</div><div class="sw-i"><p>Purple on Dark #07070F</p><p class="sr">✓ 11.8:1 — <span class="pass">PASS AAA</span></p></div></div>
+        <div class="sw" role="listitem"><div class="sw-c" style="background:#fff;color:#000">Aa Sample</div><div class="sw-i"><p>Black on White</p><p class="sr">✓ 21:1 — <span class="pass">PASS AAA</span></p></div></div>
+        <div class="sw" role="listitem"><div class="sw-c" style="background:#111122;color:#ede9fe">Aa Sample</div><div class="sw-i"><p>Light #EDE9FE on #111122</p><p class="sr">✓ 12.1:1 — <span class="pass">PASS AAA</span></p></div></div>
+        <div class="sw" role="listitem"><div class="sw-c" style="background:#ccc;color:#aaa" aria-label="Contrast failure example"><span>Aa Sample</span></div><div class="sw-i"><p>Gray on Light Gray</p><p class="sr">✗ 1.6:1 — <span class="fail">FAIL</span></p></div></div>
+        <div class="sw" role="listitem"><div class="sw-c" style="background:#003;color:#fff">Aa Sample</div><div class="sw-i"><p>White on Dark Navy</p><p class="sr">✓ 17.8:1 — <span class="pass">PASS AAA</span></p></div></div>
+        <div class="sw" role="listitem"><div class="sw-c" style="background:#ff0;color:#fc0" aria-label="Second contrast failure example"><span>Aa Sample</span></div><div class="sw-i"><p>Amber on Yellow</p><p class="sr">✗ 1.3:1 — <span class="fail">FAIL</span></p></div></div>
+      </div>
+    </div>
+
+    <!-- FORMS -->
+    <div class="dc">
+      <div class="dh"><span class="dl">Forms / Input Fields</span><span class="at-tag">ANDI → Focusable Elements</span></div>
+      <div class="f2" role="form" aria-labelledby="fhed">
+        <h3 id="fhed" class="sr-only">Accessibility Contact Form Demo</h3>
+        <div class="fg"><label for="fn">Full Name<span class="req" aria-hidden="true">*</span></label><input type="text" id="fn" name="fn" autocomplete="name" aria-required="true" aria-describedby="fn-h" placeholder="e.g. Jane Smith"/><span id="fn-h" class="hint">Enter your first and last name</span></div>
+        <div class="fg"><label for="em">Email Address<span class="req" aria-hidden="true">*</span></label><input type="email" id="em" name="em" autocomplete="email" aria-required="true" aria-describedby="em-e" placeholder="you@agency.gov" aria-invalid="false"/><span id="em-e" class="err" role="alert">⚠ Enter a valid email address</span></div>
+        <div class="fg"><label for="ag">Agency / Organization</label><input type="text" id="ag" name="ag" autocomplete="organization" placeholder="e.g. Dept. of Homeland Security"/></div>
+        <div class="fg"><label for="tp">Topic of Interest</label><select id="tp" name="tp" aria-describedby="tp-h"><option value="">-- Select a topic --</option><option>ANDI Headings Module</option><option>ANDI Tables Module</option><option>PDF Accessibility</option><option>Color Contrast</option><option>Keyboard Testing</option></select><span id="tp-h" class="hint">Choose an ANDI module</span></div>
+        <div style="grid-column:1/-1">
+          <fieldset class="fset"><legend>Experience Level</legend>
+            <div class="rrow" role="radiogroup">
+              <label class="rl"><input type="radio" name="exp" value="beginner"/> Beginner</label>
+              <label class="rl"><input type="radio" name="exp" value="intermediate"/> Intermediate</label>
+              <label class="rl"><input type="radio" name="exp" value="advanced"/> Advanced / Trusted Tester</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="fg" style="grid-column:1/-1"><label for="msg">Message</label><textarea id="msg" name="msg" aria-describedby="msg-h" placeholder="Describe your accessibility question..."></textarea><span id="msg-h" class="hint">Max 500 characters</span></div>
+        <div style="grid-column:1/-1"><label class="ckl"><input type="checkbox" name="sub" id="sub"/> Subscribe to Accessibility with Vikas newsletter</label></div>
+      </div>
+    </div>
+
+    <!-- LINKS & BUTTONS -->
+    <div class="dc">
+      <div class="dh"><span class="dl">Links / Buttons Module</span><span class="at-tag">ANDI → Focusable Elements</span></div>
+      <div class="lrow" role="list" aria-label="Link and button examples for ANDI testing">
+        <a href="#main" class="lg" role="listitem">Jump to Main Content (descriptive link)</a>
+        <a href="https://www.ssa.gov/accessibility/andi/help/install.html" class="lnw" target="_blank" rel="noopener noreferrer" role="listitem">Install ANDI Bookmarklet<span class="sr-only"> (opens new window)</span> ↗</a>
+        <a href="#" class="lb" role="listitem" aria-label="Read the full ANDI tutorial guide — ambiguous link text example for ANDI testing">Click Here<span class="sr-only"> — ambiguous link text demo</span></a>
+        <button class="btn-p" type="button" aria-label="Run ANDI accessibility scan on current page">Run ANDI Scan</button>
+        <button class="btn-g" type="button" id="tog" aria-pressed="false"
+          onclick="var p=this.getAttribute('aria-pressed')==='true';this.setAttribute('aria-pressed',p?'false':'true');this.textContent=p?'Toggle Annotations':'Annotations ON'">Toggle Annotations</button>
+      </div>
+    </div>
+
+    <!-- FOCUS ORDER -->
+    <div class="dc">
+      <div class="dh"><span class="dl">Keyboard / Focus Order</span><span class="at-tag">ANDI → Tab through elements</span></div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:.9rem">Tab through below — first three have visible focus rings; the last demonstrates a missing focus indicator (accessibility failure).</p>
+      <div class="frow" role="group" aria-label="Focus indicator demonstration">
+        <button class="fi" type="button">① Button with Focus Ring</button>
+        <a href="#demo" class="fi" style="text-decoration:none">② Link with Focus Ring</a>
+        <input class="fi" type="text" placeholder="③ Input with Focus Ring" aria-label="Demo input with visible focus indicator" style="font-family:var(--mono);font-size:.74rem"/>
+        <button class="fi fi-bad" type="button" aria-describedby="nf-note">④ Missing Focus (Failure)</button>
+      </div>
+      <p id="nf-note" class="sr-only">This button has no visible focus indicator — an accessibility failure detectable with ANDI.</p>
+    </div>
+
+    <!-- ARIA LIVE -->
+    <div class="dc">
+      <div class="dh"><span class="dl">ARIA — Live Regions</span><span class="at-tag">ANDI → ARIA</span></div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:.9rem">Click to trigger an ARIA live region — how screen readers announce dynamic page changes.</p>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <button class="btn-p" type="button"
+          onclick="var m=['✓ Form submitted — aria-live announced this!','⚠ Session expiring in 5 minutes (aria-live=assertive)','ℹ 3 new accessibility results loaded','✓ ANDI scan complete — 2 heading issues found'];document.getElementById('lout').textContent=m[Math.floor(Math.random()*m.length)]">
+          Trigger Announcement</button>
+        <button class="btn-g" type="button" onclick="document.getElementById('lout').textContent='(cleared)'">Clear</button>
+      </div>
+      <div id="lout" aria-live="polite" aria-atomic="true" role="status">(Announcement appears here after clicking the button above)</div>
+    </div>
+
+    <!-- ACCORDION -->
+    <div class="dc">
+      <div class="dh"><span class="dl">ARIA — aria-expanded Accordion</span><span class="at-tag">ANDI → ARIA</span></div>
+      <div class="acc">
+        <div class="aci"><button class="acb" aria-expanded="false" aria-controls="ap1" id="ab1" onclick="acToggle(this,'ap1')">What is the DHS Trusted Tester Process?<span class="aci-icon" aria-hidden="true">▼</span></button><div class="acp" id="ap1" role="region" aria-labelledby="ab1"><p>The DHS Trusted Tester Process is a standardized methodology for testing federal websites for Section 508 compliance. It uses ANDI as a primary tool to produce consistent, reproducible accessibility test results across agencies.</p></div></div>
+        <div class="aci"><button class="acb" aria-expanded="false" aria-controls="ap2" id="ab2" onclick="acToggle(this,'ap2')">How do I install the ANDI bookmarklet?<span class="aci-icon" aria-hidden="true">▼</span></button><div class="acp" id="ap2" role="region" aria-labelledby="ab2"><p>Visit ssa.gov/accessibility/andi/help/install.html — drag the ANDI link to your browser toolbar. Navigate to any page and click the bookmark. The ANDI toolbar appears at the top of the page.</p></div></div>
+        <div class="aci"><button class="acb" aria-expanded="false" aria-controls="ap3" id="ab3" onclick="acToggle(this,'ap3')">What WCAG version does Section 508 require?<span class="aci-icon" aria-hidden="true">▼</span></button><div class="acp" id="ap3" role="region" aria-labelledby="ab3"><p>The 2018 Section 508 refresh incorporated WCAG 2.0 Level A and AA as the baseline. Many agencies are proactively moving to WCAG 2.1 AA. WCAG 2.2 (2023) is under evaluation for future refresh cycles.</p></div></div>
+      </div>
+    </div>
+
+    <!-- TOOLTIPS -->
+    <div class="dc">
+      <div class="dh"><span class="dl">ARIA — Tooltips &amp; aria-describedby</span><span class="at-tag">ANDI → ARIA</span></div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:.9rem">Hover or focus — ANDI verifies tooltip content is available via <code style="font-family:var(--mono);color:var(--p2);font-size:.78rem">aria-describedby</code>.</p>
+      <div style="display:flex;gap:.9rem;flex-wrap:wrap">
+        <div class="tw"><button class="tbtn" type="button" aria-describedby="t1">WCAG 1.1.1</button><div class="ttip" id="t1" role="tooltip">Non-text Content — alt text for all images</div></div>
+        <div class="tw"><button class="tbtn" type="button" aria-describedby="t2">WCAG 1.4.3</button><div class="ttip" id="t2" role="tooltip">Contrast Minimum — 4.5:1 ratio required</div></div>
+        <div class="tw"><button class="tbtn" type="button" aria-describedby="t3">WCAG 2.4.7</button><div class="ttip" id="t3" role="tooltip">Focus Visible — keyboard focus must be visible</div></div>
+      </div>
+    </div>
+
+    <!-- iFrame -->
+    <div class="dc">
+      <div class="dh"><span class="dl">iFrames Module</span><span class="at-tag">ANDI → iFrames</span></div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:.9rem">iFrames must have a <code style="font-family:var(--mono);color:var(--p2);font-size:.78rem">title</code> attribute. ANDI flags any iFrame missing it.</p>
+      <div style="border:1px solid var(--border);border-radius:7px;overflow:hidden">
+        <iframe title="Accessibility with Vikas — YouTube channel embed" src="about:blank" width="100%" height="90" style="background:#e8f5f0;border:none;display:block" aria-label="YouTube embed placeholder demonstrating required title attribute"></iframe>
+        <div style="background:#e8f5f0;padding:.45rem .9rem;font-family:var(--mono);font-size:.65rem;color:var(--amber)">&lt;iframe title="Accessibility with Vikas — YouTube channel embed"&gt; ✓ title attribute present</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TUTORIALS ── -->
+<section id="tutorials" aria-labelledby="tut-h">
+  <div class="wrap">
+    <p class="ey">Tutorial Series</p>
+    <h2 class="st" id="tut-h">ANDI Tutorial Playlist</h2>
+    <p class="sd">Step-by-step video guides covering every ANDI module — from beginner setup to advanced federal testing workflows.</p>
+    <div class="tlist" role="list" aria-label="ANDI tutorial video series">
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="ti" role="listitem" target="_blank" rel="noopener noreferrer" aria-label="Tutorial 1: Getting Started with ANDI — Beginner · 12 min. Opens YouTube new window"><span class="tn" aria-hidden="true">01</span><div class="tb"><h3>Getting Started with ANDI</h3><p>Install the bookmarklet, understand the interface, run your first scan</p><div class="ttags"><span class="ttag">Beginner</span><span class="ttag">Setup</span><span class="ttag">12 min</span></div></div><span class="tarr" aria-hidden="true">▶</span></a>
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="ti" role="listitem" target="_blank" rel="noopener noreferrer" aria-label="Tutorial 2: ANDI Headings Module — Intermediate · 18 min"><span class="tn" aria-hidden="true">02</span><div class="tb"><h3>ANDI Headings Module Deep Dive</h3><p>Identify skipped heading levels, missing H1s, and improper nesting</p><div class="ttags"><span class="ttag">Headings</span><span class="ttag">Intermediate</span><span class="ttag">18 min</span></div></div><span class="tarr" aria-hidden="true">▶</span></a>
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="ti" role="listitem" target="_blank" rel="noopener noreferrer" aria-label="Tutorial 3: Testing Tables with ANDI — Intermediate · 22 min"><span class="tn" aria-hidden="true">03</span><div class="tb"><h3>Testing Tables with ANDI</h3><p>Captions, scope attributes, complex tables, and layout pitfalls</p><div class="ttags"><span class="ttag">Tables</span><span class="ttag">Intermediate</span><span class="ttag">22 min</span></div></div><span class="tarr" aria-hidden="true">▶</span></a>
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="ti" role="listitem" target="_blank" rel="noopener noreferrer" aria-label="Tutorial 4: Images and Alt Text — Beginner · 15 min"><span class="tn" aria-hidden="true">04</span><div class="tb"><h3>Images &amp; Alt Text Testing</h3><p>Informative vs decorative vs functional — writing proper alt text</p><div class="ttags"><span class="ttag">Images</span><span class="ttag">Alt Text</span><span class="ttag">15 min</span></div></div><span class="tarr" aria-hidden="true">▶</span></a>
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="ti" role="listitem" target="_blank" rel="noopener noreferrer" aria-label="Tutorial 5: Color Contrast Analysis — Intermediate · 20 min"><span class="tn" aria-hidden="true">05</span><div class="tb"><h3>Color Contrast Analysis with ANDI</h3><p>Find and fix ratio failures — WCAG 1.4.3 AA and AAA walkthrough</p><div class="ttags"><span class="ttag">Color</span><span class="ttag">Contrast</span><span class="ttag">20 min</span></div></div><span class="tarr" aria-hidden="true">▶</span></a>
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="ti" role="listitem" target="_blank" rel="noopener noreferrer" aria-label="Tutorial 6: Forms Labels and Error Messages — Advanced · 28 min"><span class="tn" aria-hidden="true">06</span><div class="tb"><h3>Forms, Labels &amp; Error Messages</h3><p>Labels, fieldsets, required indicators, and accessible error handling</p><div class="ttags"><span class="ttag">Forms</span><span class="ttag">Advanced</span><span class="ttag">28 min</span></div></div><span class="tarr" aria-hidden="true">▶</span></a>
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="ti" role="listitem" target="_blank" rel="noopener noreferrer" aria-label="Tutorial 7: PDF Accessibility with Adobe Acrobat — Advanced · 30 min"><span class="tn" aria-hidden="true">07</span><div class="tb"><h3>PDF Accessibility with Adobe Acrobat</h3><p>Tagged PDFs, reading order, missing tags, OCR, and PDF/UA compliance</p><div class="ttags"><span class="ttag">PDF/UA</span><span class="ttag">Acrobat</span><span class="ttag">30 min</span></div></div><span class="tarr" aria-hidden="true">▶</span></a>
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" class="ti" role="listitem" target="_blank" rel="noopener noreferrer" aria-label="Tutorial 8: Full DHS Trusted Tester Walkthrough — Advanced · 45 min"><span class="tn" aria-hidden="true">08</span><div class="tb"><h3>Full DHS Trusted Tester Walkthrough</h3><p>Complete end-to-end federal accessibility test — official methodology</p><div class="ttags"><span class="ttag">Trusted Tester</span><span class="ttag">Federal</span><span class="ttag">45 min</span></div></div><span class="tarr" aria-hidden="true">▶</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer role="contentinfo">
+  <div class="fi-wrap">
+    <div>
+      <div class="fb-name">Accessibility with Vikas</div>
+      <div class="fb-sub">DHS Trusted Tester · 8 Yrs Federal &amp; Local Accessibility · @Digital-accessibility-Channel</div>
+    </div>
+    <nav class="flinks" aria-label="Footer links">
+      <a href="https://www.youtube.com/@Digital-accessibility-Channel" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (new window)</span></a>
+      <a href="https://www.ssa.gov/accessibility/andi/help/install.html" target="_blank" rel="noopener noreferrer">Get ANDI<span class="sr-only"> (new window)</span></a>
+      <a href="https://www.section508.gov" target="_blank" rel="noopener noreferrer">Section508.gov<span class="sr-only"> (new window)</span></a>
+      <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer">WCAG Ref<span class="sr-only"> (new window)</span></a>
+      <a href="https://www.dhs.gov/trusted-tester" target="_blank" rel="noopener noreferrer">DHS Trusted Tester<span class="sr-only"> (new window)</span></a>
+    </nav>
+    <div class="fcopy">Built for ANDI tutorial recordings © Accessibility with Vikas</div>
+  </div>
+</footer>
+
+<script>
+  function acToggle(btn,pid){
+    var p=document.getElementById(pid),open=btn.getAttribute('aria-expanded')==='true';
+    document.querySelectorAll('.acb').forEach(b=>b.setAttribute('aria-expanded','false'));
+    document.querySelectorAll('.acp').forEach(x=>x.classList.remove('open'));
+    if(!open){btn.setAttribute('aria-expanded','true');p.classList.add('open')}
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(this.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});
+        if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+        t.focus({preventScroll:true})}
+    });
+  });
+  var em=document.getElementById('em'),ee=document.getElementById('em-e');
+  if(em)em.addEventListener('blur',function(){
+    if(this.value&&!this.value.includes('@')){ee.style.display='flex';this.setAttribute('aria-invalid','true')}
+    else{ee.style.display='none';this.setAttribute('aria-invalid','false')}
+  });
+</script>
+</body>
+</html>
